@@ -120,10 +120,66 @@ mark{background:rgba(245,158,11,.22);color:#fbbf24;padding:1px 4px;border-radius
   table.tbl th,table.tbl td{padding:8px 8px}
 }
 @media print{
-  .topbar,.sidebar,.mobileNav{display:none}
-  .content{max-width:100%;padding:0}
-  section{display:block!important;page-break-after:always}
-  body{background:#fff;color:#111}
+  @page{size:A4;margin:14mm 13mm}
+  .topbar,.sidebar,.mobileNav{display:none!important}
+  .layout{display:block;max-width:none}
+  .content{max-width:none;padding:0}
+  section{display:block!important;visibility:visible!important;opacity:1!important;
+          transform:none!important;animation:none!important;
+          page-break-after:auto;padding-bottom:3mm}
+  section:last-of-type{page-break-after:auto}
+  :root{
+    --bg:#fff;--surface:#f3f5f8;--card:#fff;--border:#cfd6e0;
+    --ink:#111827;--muted:#4b5563;--dim:#6b7280;
+    --accent:#1d4ed8;--accent2:#2563eb;--gold:#b45309;--green:#047857;
+    --red:#b91c1c;--orange:#c2410c;--purple:#6d28d9;
+  }
+  html,body{background:#fff!important;color:#111827!important;font-size:10.5pt;line-height:1.7}
+  p,li,td,ol,ul{color:#1f2937!important}
+  .meta,.src{color:#4b5563!important}
+  h1{font-size:19pt;line-height:1.3}
+  h2{font-size:15pt}
+  h3{font-size:12pt;margin:15pt 0 6pt}
+  h4{font-size:10.5pt}
+  .lead{font-size:11pt;color:#1f2937!important}
+  .card,.metric{background:#fff!important;border:1px solid #cfd6e0!important;box-shadow:none}
+  .metric .val{color:#1d4ed8!important}
+  .metric.gold .val{color:#b45309!important}
+  .metric.green .val{color:#047857!important}
+  .metric.purple .val{color:#6d28d9!important}
+  .metric .lbl,.cardTitle{color:#111827!important}
+  .callout{background:#f8fafc!important;border-left:3px solid #1d4ed8;color:#1f2937!important}
+  .callout.red{border-left-color:#b91c1c}
+  .callout.gold{border-left-color:#b45309}
+  .callout.green{border-left-color:#047857}
+  .callout.purple{border-left-color:#6d28d9}
+  .verdict{background:#f8fafc!important;border:1px solid #cfd6e0}
+  .vTitle{color:#1d4ed8!important}
+  table.tbl{margin:10pt 0}
+  table.tbl th{background:#eef2f7!important;color:#374151!important;border-bottom:1px solid #cfd6e0}
+  table.tbl td{color:#1f2937!important;border-bottom:1px solid #e2e7ee}
+  table.tbl tr:hover td{background:transparent!important}
+  .up{color:#047857!important}
+  .down{color:#b91c1c!important}
+  .warn{color:#c2410c!important}
+  mark{background:#fef3c7!important;color:#92400e!important}
+  .kw{color:#b45309!important}
+  a{color:#1d4ed8!important;text-decoration:none}
+  .src a{word-break:break-all}
+  .pill{border:1px solid #cfd6e0!important;background:#f3f5f8!important;color:#374151!important}
+  .barTrack{background:#eef2f7!important}
+  .barFill{box-shadow:none}
+  /* SVG 淺色化：白底 + 保留彩色外框，文字轉深色 */
+  .chartBox svg rect{fill:#fff!important}
+  .chartBox svg text{fill:#1f2937!important}
+  .chartBox svg line{stroke:#8b95a3!important}
+  .chartBox svg .phaseBand{fill:#eef2f7!important;stroke:#c3ccd8!important}
+  .metrics{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))!important}
+  .metric .val{font-size:15pt!important}
+  /* 避免斷頁 */
+  .card,.callout,.verdict,.metrics,.chartBox,table.tbl{page-break-inside:avoid}
+  h1,h2,h3{page-break-after:avoid}
+  p,li{orphans:3;widows:3}
 }
 </style>
 </head>
@@ -132,7 +188,8 @@ mark{background:rgba(245,158,11,.22);color:#fbbf24;padding:1px 4px;border-radius
 <div class="topbar">
   <div class="brand">台達電 <span>2308</span> ・ 海外佈局範例</div>
   <div class="topmeta">建立 2026-11-22 ・ 資料截至 2026-11</div>
-  <button class="btn" onclick="window.print()">列印 / PDF</button>
+  <button class="btn" onclick="window.print()">列印</button>
+  <a class="btn" href="delta-2308-overseas-expansion-case-2026-11.pdf" download style="text-decoration:none">下載 PDF</a>
 </div>
 
 <nav class="mobileNav">
@@ -171,7 +228,7 @@ mark{background:rgba(245,158,11,.22);color:#fbbf24;padding:1px 4px;border-radius
   <p class="lead">這份文件的用途不是介紹台達電，而是把它的<b>海外佈局結構</b>拆解成一個可被其他台灣企業參照的範例。核心問題是：一家 1988 年營收剛破 1 億美元的公司，如何用<b>二至三成的股權</b>，在三十年後取得一個橫跨泰國、歐洲、印度、巴西的製造平台控制權？</p>
 
   <div class="metrics">
-    <div class="metric"><div class="val">1988</div><div class="lbl">泰達電設立<br>台達第一個海外據點</div></div>
+    <div class="metric"><div class="val">1988</div><div class="lbl">泰達電設立<br>台達首個海外據點</div></div>
     <div class="metric gold"><div class="val">~20–30%</div><div class="lbl">台達初期持股<br>（少數股權）</div></div>
     <div class="metric green"><div class="val">1995</div><div class="lbl">泰達電 SET 上市<br>取得當地資金</div></div>
     <div class="metric purple"><div class="val">2019</div><div class="lbl">公開收購 42.85%<br>累計 63.78%</div></div>
@@ -220,9 +277,9 @@ mark{background:rgba(245,158,11,.22);color:#fbbf24;padding:1px 4px;border-radius
     <line x1="820" y1="150" x2="845" y2="150" stroke="#3b82f6" stroke-width="2" marker-end="url(#ar)"/>
 
     <!-- Phase bands -->
-    <rect x="60" y="120" width="255" height="60" fill="rgba(96,165,250,.07)" rx="6"/>
-    <rect x="315" y="120" width="230" height="60" fill="rgba(245,158,11,.08)" rx="6"/>
-    <rect x="545" y="120" width="300" height="60" fill="rgba(52,211,153,.08)" rx="6"/>
+    <rect class="phaseBand" x="60" y="120" width="255" height="60" fill="rgba(96,165,250,.07)" rx="6"/>
+    <rect class="phaseBand" x="315" y="120" width="230" height="60" fill="rgba(245,158,11,.08)" rx="6"/>
+    <rect class="phaseBand" x="545" y="120" width="300" height="60" fill="rgba(52,211,153,.08)" rx="6"/>
     <text x="187" y="112" text-anchor="middle" fill="#60a5fa" font-size="11.5" font-weight="700">階段一 播種（1988–1995）</text>
     <text x="430" y="112" text-anchor="middle" fill="#f59e0b" font-size="11.5" font-weight="700">階段二 獨立成長（1995–2018）</text>
     <text x="695" y="112" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700">階段三 收回控制權（2019–）</text>
