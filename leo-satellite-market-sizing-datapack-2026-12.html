@@ -116,12 +116,45 @@ code{background:var(--surface);border:1px solid var(--border);border-radius:5px;
   table.tbl th,table.tbl td{padding:8px 8px}
 }
 @media print{
-  body{background:#fff;color:#111827}
-  .topbar,.sidebar,.mobileNav{display:none!important}
-  .layout{display:block}
+  :root{--bg:#fff;--surface:#eef2f7;--card:#f8fafc;--border:#cbd5e1;--ink:#0f172a;
+    --muted:#475569;--dim:#64748b;--accent:#1d4ed8;--green:#047857;--gold:#b45309;
+    --purple:#6d28d9;--red:#b91c1c;--orange:#c2410c}
+  @page{size:A4;margin:14mm 12mm}
+  html,body{background:#fff!important}
+  body{color:#0f172a;font-size:10.5pt;line-height:1.6}
+  .topbar,.sidebar,.mobileNav,.btn{display:none!important}
+  .layout{display:block;max-width:none}
   .content{max-width:none;padding:0}
-  section{display:block!important;opacity:1!important;animation:none!important;page-break-after:always}
-  .card,.callout,.verdict,table.tbl{page-break-inside:avoid}
+  section{display:block!important;opacity:1!important;animation:none!important;
+    page-break-before:auto;break-before:auto}
+  h1{font-size:22pt} h2{font-size:16pt;margin-top:22px;page-break-after:avoid;break-after:avoid}
+  h3{font-size:12.5pt;margin:18px 0 8px;page-break-after:avoid;break-after:avoid} h4{font-size:10.5pt;page-break-after:avoid;break-after:avoid}
+  h1,h2,h3,h4{color:#0f172a}
+  p,li,.lead,.barVal,.barLabel,td,th{color:#1f2937}
+  .meta{color:#64748b}
+  .card{background:#f8fafc!important;border:1px solid #cbd5e1}
+  .metric{background:#f8fafc!important;border:1px solid #cbd5e1;page-break-inside:avoid}
+  .metric .val{color:#1d4ed8} .metric.gold .val{color:#b45309}
+  .metric.green .val{color:#047857} .metric.purple .val{color:#6d28d9}
+  .metric.orange .val{color:#c2410c}
+  .callout{background:#f1f5ff!important;border-left-color:#1d4ed8;page-break-inside:avoid}
+  .callout.red{background:#fef2f2!important;border-left-color:#b91c1c}
+  .callout.gold{background:#fffbeb!important;border-left-color:#b45309}
+  .callout.green{background:#ecfdf5!important;border-left-color:#047857}
+  .callout.purple{background:#f5f3ff!important;border-left-color:#6d28d9}
+  .verdict{background:#eff6ff!important;border:1px solid #93c5fd;page-break-inside:avoid}
+  .vTitle{color:#1d4ed8}
+  .formula{background:#f1f5f9!important;border:1px solid #cbd5e1;color:#1e3a8a;
+    white-space:pre-wrap;page-break-inside:avoid}
+  table.tbl{page-break-inside:auto}
+  table.tbl thead{display:table-header-group}
+  table.tbl tr{page-break-inside:avoid;break-inside:avoid}
+  table.tbl th{background:#e2e8f0!important;color:#334155!important;border-bottom:1px solid #94a3b8}
+  table.tbl td{border-bottom:1px solid #cbd5e1;color:#1f2937}
+  .barTrack{background:#e2e8f0}
+  .srcItem{color:#475569} .srcItem a{color:#1d4ed8}
+  .chartBox,.grid2,.grid3{page-break-inside:avoid}
+  a{color:#1d4ed8;text-decoration:none}
 }
 </style>
 </head>
@@ -159,6 +192,7 @@ code{background:var(--surface);border:1px solid var(--border);border-radius:5px;
   <button class="navItem" data-section="s8">⑨ 三角驗證示範</button>
   <button class="navItem" data-section="s9">⑩ 資料衝突・缺口・來源</button>
   <h3>檔案</h3>
+  <a href="leo-satellite-market-sizing-datapack-2026-12.pdf" class="navItem" style="text-decoration:none">⬇ 下載 PDF 版（15 頁）</a>
   <a href="index.html" class="navItem" style="text-decoration:none">← 回研究入口</a>
 </nav>
 
@@ -186,9 +220,9 @@ code{background:var(--surface);border:1px solid var(--border);border-radius:5px;
   </div>
 
   <h3>先定口徑：三個都叫「LEO 市場」，但數字差一個量級</h3>
-  <table class="tbl"><tr><th>口徑</th><th>包含什麼</th><th>可用的資料</th><th>2025 量級／備註</th></tr><tr><td class=""><strong>① LEO 服務層</strong></td><td class="">消費者寬頻、企業/政府、海事/航空/陸地移動、D2D（不含 GEO 衛視）</td><td class="">公司財報（SpaceX Connectivity、Eutelsat LEO）＋ SIA 寬頻分項</td><td class="">約 $11.7B（可辨識部分）[18][25]</td></tr>
+  <table class="tbl"><thead><tr><th>口徑</th><th>包含什麼</th><th>可用的資料</th><th>2025 量級／備註</th></tr></thead><tbody><tr><td class=""><strong>① LEO 服務層</strong></td><td class="">消費者寬頻、企業/政府、海事/航空/陸地移動、D2D（不含 GEO 衛視）</td><td class="">公司財報（SpaceX Connectivity、Eutelsat LEO）＋ SIA 寬頻分項</td><td class="">約 $11.7B（可辨識部分）[18][25]</td></tr>
 <tr><td class=""><strong>② LEO 太空段 Capex</strong></td><td class="">LEO 衛星製造 ＋ LEO 專用發射</td><td class="">SIA 製造/發射總額 × LEO 假設；或星座數 × 單顆成本</td><td class="">全球製造 $20.4B＋發射 $12.4B（含 GEO/政府，LEO 未拆）[1]</td></tr>
-<tr><td class=""><strong>③ LEO 全價值鏈</strong></td><td class="">①＋②＋地面終端/閘道/地面設備</td><td class="">①＋②＋（終端出貨量 × 單價）</td><td class="">最容易重複計算，必須逐項去重</td></tr></table>
+<tr><td class=""><strong>③ LEO 全價值鏈</strong></td><td class="">①＋②＋地面終端/閘道/地面設備</td><td class="">①＋②＋（終端出貨量 × 單價）</td><td class="">最容易重複計算，必須逐項去重</td></tr></tbody></table>
 
   <div class="card">
     <div class="cardTitle">建議工作流（兩邊各自算，再對撞）</div>
@@ -206,11 +240,11 @@ Bottom-up：TAM = Σ(星座訂戶 × ARPU)  或  Σ(在軌衛星 × 單顆產能
   <div class="meta">SIA《State of the Satellite Industry Report》第 28 版（FY2024）與第 29 版（FY2025），BryceTech 製作；公開資料只有新聞稿＋一頁摘要，完整報告付費 [1][2][3][4]</div>
 
   <h3>2024 → 2025：四段價值鏈</h3>
-  <table class="tbl"><tr><th>段落（2025）</th><th>2025 營收</th><th>2024 營收</th><th>YoY</th><th>占 $303B</th></tr><tr><td class="">地面設備 <small style="color:var(--dim)">[1][3][4][5]</small></td><td class="">$165.2B</td><td class="">$155.3B</td><td class="up">+6.4%</td><td class="">54.5%</td></tr>
+  <table class="tbl"><thead><tr><th>段落（2025）</th><th>2025 營收</th><th>2024 營收</th><th>YoY</th><th>占 $303B</th></tr></thead><tbody><tr><td class="">地面設備 <small style="color:var(--dim)">[1][3][4][5]</small></td><td class="">$165.2B</td><td class="">$155.3B</td><td class="up">+6.4%</td><td class="">54.5%</td></tr>
 <tr><td class="">衛星服務 <small style="color:var(--dim)">[1][3][5]</small></td><td class="">$105.0B</td><td class="">$108.3B</td><td class="down">−3.0%</td><td class="">34.7%</td></tr>
 <tr><td class="">衛星製造 <small style="color:var(--dim)">[1][3][5]</small></td><td class="">$20.4B</td><td class="">$20.0B</td><td class="up">+2.0%</td><td class="">6.7%</td></tr>
 <tr><td class="">商業發射 <small style="color:var(--dim)">[1][3][5]</small></td><td class="">$12.4B</td><td class="">$9.3B</td><td class="up">+33.3%</td><td class="">4.1%</td></tr>
-<tr><td class=""><strong>合計</strong> <small style="color:var(--dim)">[1][3][5]</small></td><td class=""><strong>$303.0B</strong></td><td class=""><strong>$292.9B</strong></td><td class="up">+3.4%</td><td class="">算術</td></tr></table>
+<tr><td class=""><strong>合計</strong> <small style="color:var(--dim)">[1][3][5]</small></td><td class=""><strong>$303.0B</strong></td><td class=""><strong>$292.9B</strong></td><td class="up">+3.4%</td><td class="">算術</td></tr></tbody></table>
   <div class="chartBox">
     <div class="barRow"><span class="barLabel">地面設備</span><div class="barTrack"><div class="barFill" style="width:100.0%;background:#60a5fa"></div></div><span class="barVal">$165.2B</span></div>
 <div class="barRow"><span class="barLabel">衛星服務</span><div class="barTrack"><div class="barFill" style="width:63.6%;background:#34d399"></div></div><span class="barVal">$105.0B</span></div>
@@ -224,12 +258,12 @@ Bottom-up：TAM = Σ(星座訂戶 × ARPU)  或  Σ(在軌衛星 × 單顆產能
   </div>
 
   <h3>營運量（volume）側的錨</h3>
-  <table class="tbl"><tr><th>指標</th><th>2024</th><th>2025</th><th>來源</th></tr><tr><td class="">商業發射次數</td><td class="">259（其中 224 為商業採購）</td><td class="">296（總發射 325）</td><td class="">[3][1]</td></tr>
+  <table class="tbl"><thead><tr><th>指標</th><th>2024</th><th>2025</th><th>來源</th></tr></thead><tbody><tr><td class="">商業發射次數</td><td class="">259（其中 224 為商業採購）</td><td class="">296（總發射 325）</td><td class="">[3][1]</td></tr>
 <tr><td class="">發射衛星數（商業製造）</td><td class="">2,695 顆，2,172 噸</td><td class="">4,434 顆（+65%）</td><td class="">[3][1]</td></tr>
 <tr><td class="">軌道上運作衛星（年底）</td><td class="">11,539 顆</td><td class="">14,266 顆</td><td class="">[3][1]</td></tr>
 <tr><td class="">衛星寬頻訂戶</td><td class="">約 6.2M（推算：>10M ÷ 1.62）</td><td class="">>10M（+62%）</td><td class="">[1]</td></tr>
 <tr><td class="">衛星寬頻營收 YoY</td><td class="">+29%</td><td class="">+16%（正文）/+17%（亮點）</td><td class="">[3][1]</td></tr>
-<tr><td class="">美國份額</td><td class="">製造營收 69%、發射營收 65%</td><td class="">製造營收 47%、發射 59%、製造顆數 83%</td><td class="">[3][1][5]</td></tr></table>
+<tr><td class="">美國份額</td><td class="">製造營收 69%、發射營收 65%</td><td class="">製造營收 47%、發射 59%、製造顆數 83%</td><td class="">[3][1][5]</td></tr></tbody></table>
 
   <p>全球 2025 年軌道發射的另一個口徑：<strong>325 次發射、4,544 個太空船</strong>，年增約 25% / 54%；其中 SpaceX 165 次（約 51%）、部署了全球 85% 的衛星[17]。SIA 的 296 次[1]是「商業採購」的子集，兩個數字不衝突、是母體不同。</p>
 
@@ -249,11 +283,11 @@ Bottom-up：TAM = Σ(星座訂戶 × ARPU)  或  Σ(在軌衛星 × 單顆產能
   <div class="meta">Novaspace（原 Euroconsult＋SpaceTec）《Satellite Connectivity and Video Market》第 32 版（2025-10）與第 33 版（2026-10）[7][8]</div>
 
   <h3>服務營收：總量與「數據 vs 視訊」</h3>
-  <table class="tbl"><tr><th>項目</th><th>數值</th><th>出處/年度</th></tr><tr><td class="">全球衛星服務營收</td><td class="">$101B（2024）→ $122B（2034）</td><td class="">第 32 版 [7]</td></tr>
+  <table class="tbl"><thead><tr><th>項目</th><th>數值</th><th>出處/年度</th></tr></thead><tbody><tr><td class="">全球衛星服務營收</td><td class="">$101B（2024）→ $122B（2034）</td><td class="">第 32 版 [7]</td></tr>
 <tr><td class="">全球衛星服務營收（新版）</td><td class="">2035 年 $145B，較 2025 年 +44%</td><td class="">第 33 版 [8]</td></tr>
 <tr><td class="">數據服務占服務營收</td><td class="">21%（2024）→ 55%（2034）；26%（2025）→ 68%（2035）</td><td class="">[7][8]</td></tr>
 <tr><td class="">數據服務絕對值</td><td class="">2034 年 $67B（約 3 倍）；2035 年近 $100B</td><td class="">[7][8]</td></tr>
-<tr><td class="">產能市場（capacity revenue）</td><td class="">2035 年 >$46B（2025 的 3 倍以上）；Video Distribution 僅剩 3%</td><td class="">[8]</td></tr></table>
+<tr><td class="">產能市場（capacity revenue）</td><td class="">2035 年 >$46B（2025 的 3 倍以上）；Video Distribution 僅剩 3%</td><td class="">[8]</td></tr></tbody></table>
   <div class="card">
     <div class="cardTitle">十年增量最大的三個服務（2025→2035，絕對金額）</div>
     <div class="barRow"><span class="barLabel">消費寬頻</span><div class="barTrack"><div class="barFill" style="width:100.0%;background:#34d399"></div></div><span class="barVal">+$22.6B</span></div>
@@ -286,12 +320,12 @@ Bottom-up：TAM = Σ(星座訂戶 × ARPU)  或  Σ(在軌衛星 × 單顆產能
   <h2>④ Top-down：需求分母（人口／訂閱／總電信市場）</h2>
 
   <h3>連線分母（ITU 2025）</h3>
-  <table class="tbl"><tr><th>指標</th><th>數值（2025）</th><th>備註</th><th>來源</th></tr><tr><td class="">上網人口</td><td class="">6.0B（約全球 3/4）</td><td class="">2025 年增加 >240M</td><td class="">[15]</td></tr>
+  <table class="tbl"><thead><tr><th>指標</th><th>數值（2025）</th><th>備註</th><th>來源</th></tr></thead><tbody><tr><td class="">上網人口</td><td class="">6.0B（約全球 3/4）</td><td class="">2025 年增加 >240M</td><td class="">[15]</td></tr>
 <tr><td class="">未上網人口</td><td class="">2.2B</td><td class="">2024 原估 2.6B → 修正為 2.3B</td><td class="">[15]</td></tr>
 <tr><td class="">行動通訊訂閱</td><td class="">9.2B（112 訂閱/百人）</td><td class="">高收入 142 / 低收入 70</td><td class="">[16]</td></tr>
 <tr><td class="">固定寬頻滲透</td><td class="">20 訂閱/百人</td><td class="">約 1.65B 訂閱</td><td class="">[16]</td></tr>
 <tr><td class="">全球電信服務營收</td><td class="">$1.15T（2024）→ $1.32T（2029）</td><td class="">PwC Global Telecom Outlook</td><td class="">[36]</td></tr>
-<tr><td class="">衛星寬頻占 OECD 固定寬頻訂閱</td><td class="">0.7%（2023）</td><td class="">低基期</td><td class="">[14]</td></tr></table>
+<tr><td class="">衛星寬頻占 OECD 固定寬頻訂閱</td><td class="">0.7%（2023）</td><td class="">低基期</td><td class="">[14]</td></tr></tbody></table>
 
   <h3>「衛星寬頻可服務市場」的口徑（Novaspace Universal Broadband Access, 2025-05）</h3>
   <div class="metrics">
@@ -311,13 +345,13 @@ Bottom-up：TAM = Σ(星座訂戶 × ARPU)  或  Σ(在軌衛星 × 單顆產能
   <h2>⑤ Bottom-up：星座供給現況（2026-12）</h2>
   <div class="meta">在軌數以 McDowell / CelesTrak / 公司揭露為主；不同計數器的「在軌/運作」定義不同，使用時標清楚</div>
 
-  <table class="tbl"><tr><th>星座／營運商</th><th>在軌（最新）</th><th>計畫／授權</th><th>2026 關鍵事實</th><th>來源</th></tr><tr><td class=""><strong>Starlink</strong>（SpaceX）</td><td class="">11,193 顆（McDowell 11/13；11,179 運作中）；公司口徑 >11,100（9/30）</td><td class="">FCC Gen2 授權 15,000 顆</td><td class="">13.6M 訂戶；174 市場；約 70 顆/週產能（2025-12～2026-04）；Falcon 9 一次最多 29 顆 V2 mini；Starship 一次 26 顆 V3（目標 60）</td><td class="">[20][18][21][47]</td></tr>
+  <table class="tbl"><thead><tr><th>星座／營運商</th><th>在軌（最新）</th><th>計畫／授權</th><th>2026 關鍵事實</th><th>來源</th></tr></thead><tbody><tr><td class=""><strong>Starlink</strong>（SpaceX）</td><td class="">11,193 顆（McDowell 11/13；11,179 運作中）；公司口徑 >11,100（9/30）</td><td class="">FCC Gen2 授權 15,000 顆</td><td class="">13.6M 訂戶；174 市場；約 70 顆/週產能（2025-12～2026-04）；Falcon 9 一次最多 29 顆 V2 mini；Starship 一次 26 顆 V3（目標 60）</td><td class="">[20][18][21][47]</td></tr>
 <tr><td class=""><strong>Amazon Leo</strong>（Kuiper）</td><td class="">432 顆（16 次任務後；11/15 Vulcan 失敗損失 40 顆）</td><td class="">FCC Gen1 約 3,232 顆（2026 文件口徑）</td><td class="">91 次後續發射在排程；尚未規模商業化</td><td class="">[27][29]</td></tr>
 <tr><td class=""><strong>OneWeb</strong>（Eutelsat）</td><td class="">654 顆（646 運作，12/10）</td><td class="">669 顆更新計畫（首批 32 顆已發；另向 Airbus 採購 229 顆）</td><td class="">FY25-26 LEO 營收 €297.0M（+59%）、占集團 25%</td><td class="">[42][30][31][25]</td></tr>
 <tr><td class=""><strong>Guowang</strong>（中國星網）</td><td class="">249 顆</td><td class="">約 13,000 顆（ITU 申報）</td><td class="">2026 年中國兩大星座合計發射 271 顆</td><td class="">[28]</td></tr>
 <tr><td class=""><strong>Qianfan</strong>（千帆／SpaceSail）</td><td class="">266–275 顆</td><td class="">>15,000 顆（媒體報導）</td><td class="">同上</td><td class="">[28]</td></tr>
 <tr><td class=""><strong>AST SpaceMobile</strong></td><td class="">13 顆</td><td class="">FCC 授權 248 顆</td><td class="">BlueBird 直連手機</td><td class="">[32]</td></tr>
-<tr><td class=""><strong>Telesat Lightspeed</strong></td><td class="">0（首批 2027）</td><td class="">$7B 級計畫（首批 2027）</td><td class="">尚無在軌衛星</td><td class="">[35]</td></tr></table>
+<tr><td class=""><strong>Telesat Lightspeed</strong></td><td class="">0（首批 2027）</td><td class="">$7B 級計畫（首批 2027）</td><td class="">尚無在軌衛星</td><td class="">[35]</td></tr></tbody></table>
 
   <div class="callout gold">
     <strong>供給側 bottom-up 的三個坑：</strong>
@@ -343,22 +377,22 @@ Bottom-up：TAM = Σ(星座訂戶 × ARPU)  或  Σ(在軌衛星 × 單顆產能
   <div class="meta">⚠️ 除 SpaceX 財報數字外，單顆成本、內部發射價、終端 BOM 都是<strong>第三方估計</strong>（公開資料無審計值），下表標明估計等級</div>
 
   <h3>A. 單顆 LEO 衛星成本與發射</h3>
-  <table class="tbl"><tr><th>項目</th><th>數值</th><th>性質</th><th>來源</th></tr><tr><td class="">Starlink V2 mini 製造成本</td><td class="">約 $0.8M/顆</td><td class="">估計（被 FCC 程序引用）</td><td class="">[23][22]</td></tr>
+  <table class="tbl"><thead><tr><th>項目</th><th>數值</th><th>性質</th><th>來源</th></tr></thead><tbody><tr><td class="">Starlink V2 mini 製造成本</td><td class="">約 $0.8M/顆</td><td class="">估計（被 FCC 程序引用）</td><td class="">[23][22]</td></tr>
 <tr><td class="">Starlink 全包成本（含發射分攤）</td><td class="">約 $1.4–1.6M/顆</td><td class="">估計</td><td class="">[23][22]</td></tr>
 <tr><td class="">Starlink V3 製造成本</td><td class="">約 $1.3M/顆（V1.5 約 $0.5M）</td><td class="">模型估計</td><td class="">[22]</td></tr>
 <tr><td class="">Falcon 9 外部牌價</td><td class="">$74M（2026）；r/v 約 $7,000/kg</td><td class="">官方價目</td><td class="">[37][38]</td></tr>
 <tr><td class="">Falcon 9 單位成本（LEO）</td><td class="">$74M ÷ 22.8t ≈ $3,250/kg</td><td class="">算術</td><td class="">[37]</td></tr>
 <tr><td class="">Falcon 9 自家 Starlink 內部成本</td><td class="">單次任務約 $15–20M → $0.65–0.87M/顆（23 顆）</td><td class="">估計（Musk 2020 曾說邊際成本約 $15M）</td><td class="">[21][22]</td></tr>
 <tr><td class="">Starship 部署成本</td><td class="">26 顆 V3 已證實；$40–70M/次 → $0.7–2.3M/顆</td><td class="">模型估計（低信賴）</td><td class="">[22][21]</td></tr>
-<tr><td class="">V2 mini 一次最多 29 顆 / V3 一次 26（目標 60）</td><td class="">—</td><td class="">公司揭露/報導</td><td class="">[21]</td></tr></table>
+<tr><td class="">V2 mini 一次最多 29 顆 / V3 一次 26（目標 60）</td><td class="">—</td><td class="">公司揭露/報導</td><td class="">[21]</td></tr></tbody></table>
 
   <h3>B. 單顆產能與單戶經濟</h3>
-  <table class="tbl"><tr><th>指標</th><th>數值</th><th>備註</th><th>來源</th></tr><tr><td class="">Starlink V3 單顆產能</td><td class="">下行 >1 Tbps、上行 >200 Gbps</td><td class="">V1.5 約 20 Gbps；V2 mini 約 3–4 倍 V1.5</td><td class="">[39][40]</td></tr>
+  <table class="tbl"><thead><tr><th>指標</th><th>數值</th><th>備註</th><th>來源</th></tr></thead><tbody><tr><td class="">Starlink V3 單顆產能</td><td class="">下行 >1 Tbps、上行 >200 Gbps</td><td class="">V1.5 約 20 Gbps；V2 mini 約 3–4 倍 V1.5</td><td class="">[39][40]</td></tr>
 <tr><td class="">每顆衛星負載訂戶（SLLI）</td><td class="">1,271 線（2026-09-30）vs 1,073（2026-03-31）</td><td class="">半年 +18.5%：訂戶長得比衛星快</td><td class="">[20]</td></tr>
 <tr><td class="">消費者 ARPU</td><td class="">$99（2023）→ $81（2025）→ $69（2026Q3）</td><td class="">全球混合；美國住宅高於均值</td><td class="">[19][20]</td></tr>
 <tr><td class="">終端價格（零售）</td><td class="">$599（2023）→ Standard kit $349（2026-09）→ Mini 促銷 $99（2026-12）</td><td class="">零售價，非 BOM</td><td class="">[44][45][46]</td></tr>
 <tr><td class="">海事 ARPU</td><td class="">每船 $250–5,000/月（年約 $34K）</td><td class="">第三方模型估計</td><td class="">[22]</td></tr>
-<tr><td class="">航空 ARPU</td><td class="">約 $25K/月（年約 $300K）</td><td class="">第三方模型估計</td><td class="">[22]</td></tr></table>
+<tr><td class="">航空 ARPU</td><td class="">約 $25K/月（年約 $300K）</td><td class="">第三方模型估計</td><td class="">[22]</td></tr></tbody></table>
 
   <div class="verdict">
     <div class="vTitle">🔧 直接可用的單顆經濟算式（2026Q3 現況）</div>
@@ -372,12 +406,12 @@ Bottom-up：TAM = Σ(星座訂戶 × ARPU)  或  Σ(在軌衛星 × 單顆產能
 <!-- ============ s6 ============ -->
 <section id="s6">
   <h2>⑦ Bottom-up：需求單元（分垂直市場）</h2>
-  <table class="tbl"><tr><th>垂直</th><th>現在規模</th><th>展望</th><th>關鍵單位</th><th>來源</th></tr><tr><td class=""><strong>消費寬頻</strong></td><td class="">衛星寬頻訂戶 >10M（2025）</td><td class="">可服務人口 650–750M（至 2033）；$320B 累計機會</td><td class="">訂戶 × ARPU（$69/月全球均值）</td><td class="">[1][10]</td></tr>
+  <table class="tbl"><thead><tr><th>垂直</th><th>現在規模</th><th>展望</th><th>關鍵單位</th><th>來源</th></tr></thead><tbody><tr><td class=""><strong>消費寬頻</strong></td><td class="">衛星寬頻訂戶 >10M（2025）</td><td class="">可服務人口 650–750M（至 2033）；$320B 累計機會</td><td class="">訂戶 × ARPU（$69/月全球均值）</td><td class="">[1][10]</td></tr>
 <tr><td class=""><strong>海事</strong></td><td class="">$2.28B（2025）；NGSO 占 48%</td><td class="">$3.79B（2035）；NGSO 占 86%</td><td class="">VSAT 船隻 >600k（2035）；頻寬需求 500 Gbps → 2.5 Tbps</td><td class="">[11]</td></tr>
 <tr><td class=""><strong>航空（IFC）</strong></td><td class="">39,500 架已連網（2025 底）</td><td class="">>70,000 架（2035）；營運商營收 $2.9B（2035，16% CAGR）</td><td class="">頻寬租用 212 Gbps → 3.9 Tbps；NGSO 份額 1%(2024)→14%(2025)→82%</td><td class="">[12]</td></tr>
 <tr><td class=""><strong>國防／政府</strong></td><td class="">商業衛通服務 >$2B（2024，GEO $1.5B）</td><td class="">>$8.6B（2034）；NGSO $8.1B（2034）</td><td class="">需求 300 Gbps（2024，不含俄中）</td><td class="">[13]</td></tr>
 <tr><td class=""><strong>企業網路</strong></td><td class="">含在服務大盤</td><td class="">十年 +$17.2B（2025→2035）</td><td class="">Novaspace 第 33 版</td><td class="">[8]</td></tr>
-<tr><td class=""><strong>直連手機（D2D）</strong></td><td class="">營運商批發收入 $0.91B（2025）</td><td class="">Omdia：服務營收 2030 年近 $12B；另一估 $3.79B（2030）</td><td class="">9.2B 行動訂閱為潛在母體</td><td class="">[33][34][16]</td></tr></table>
+<tr><td class=""><strong>直連手機（D2D）</strong></td><td class="">營運商批發收入 $0.91B（2025）</td><td class="">Omdia：服務營收 2030 年近 $12B；另一估 $3.79B（2030）</td><td class="">9.2B 行動訂閱為潛在母體</td><td class="">[33][34][16]</td></tr></tbody></table>
 
   <div class="grid2">
     <div class="card">
@@ -407,10 +441,10 @@ Bottom-up：TAM = Σ(星座訂戶 × ARPU)  或  Σ(在軌衛星 × 單顆產能
   <div class="meta">SpaceX 2026-06 上市（Nasdaq: SPCX）[18]，提供季度 10-Q / 8-K 揭露 [24]；Eutelsat 提供 FY 年報 [25]</div>
 
   <h3>SpaceX Connectivity（Starlink）營收</h3>
-  <table class="tbl"><tr><th>期間</th><th>Consumer</th><th>Enterprise & Government</th><th>合計</th><th>備註</th></tr><tr><td class="">FY2023 <small style="color:var(--dim)">[18][19]</small></td><td class="">$2,817M</td><td class="">$1,052M</td><td class="">$3,869M</td><td class=""></td></tr>
+  <table class="tbl"><thead><tr><th>期間</th><th>Consumer</th><th>Enterprise & Government</th><th>合計</th><th>備註</th></tr></thead><tbody><tr><td class="">FY2023 <small style="color:var(--dim)">[18][19]</small></td><td class="">$2,817M</td><td class="">$1,052M</td><td class="">$3,869M</td><td class=""></td></tr>
 <tr><td class="">FY2024 <small style="color:var(--dim)">[18][19]</small></td><td class="">$4,830M</td><td class="">$2,769M</td><td class="">$7,599M</td><td class=""></td></tr>
 <tr><td class="">FY2025 <small style="color:var(--dim)">[18][19]</small></td><td class="">$7,208M</td><td class="">$4,179M</td><td class="">$11,387M</td><td class="up">營業利益 $4,423M（38.8%）[18][19]</td></tr>
-<tr><td class="">2026Q3 <small style="color:var(--dim)">[20][24]</small></td><td class="">—</td><td class="">—</td><td class="up">$5,248M</td><td class="up">營業利益 $2,367M（45.1%）[20]</td></tr></table>
+<tr><td class="">2026Q3 <small style="color:var(--dim)">[20][24]</small></td><td class="">—</td><td class="">—</td><td class="up">$5,248M</td><td class="up">營業利益 $2,367M（45.1%）[20]</td></tr></tbody></table>
   <p style="font-size:13px;color:var(--muted)">來源：SpaceX IPO 招股書與 10-Q，經 Orbit Economics / Midgard Finance / Axis Intelligence 整理[18][19][20]。注意：SpaceX 不對 Starlink 收段內發射收入，Starlink 的發射成本<strong>資本化進衛星</strong>再折舊——看 Connectivity 利潤率時要知道這件事[41]。</p>
 
   <h3>Starlink 訂戶曲線（季末，百萬）</h3>
@@ -456,12 +490,12 @@ Bottom-up：TAM = Σ(星座訂戶 × ARPU)  或  Σ(在軌衛星 × 單顆產能
 </svg>
     <div style="color:var(--dim);font-size:11.5px;margin-top:6px">SpaceX 財報「consumer subscriber lines」（不含企業/政府）。2023-12 至 2026-09，[18][20]</div>
   </div>
-  <table class="tbl"><tr><th>時點</th><th>訂戶（百萬）</th><th>季增</th><th>備註</th></tr><tr><td class="">2023-12 <small style="color:var(--dim)">[18]</small></td><td class="">2.3</td><td class="">—</td><td class="">招股書</td></tr>
+  <table class="tbl"><thead><tr><th>時點</th><th>訂戶（百萬）</th><th>季增</th><th>備註</th></tr></thead><tbody><tr><td class="">2023-12 <small style="color:var(--dim)">[18]</small></td><td class="">2.3</td><td class="">—</td><td class="">招股書</td></tr>
 <tr><td class="">2024-12 <small style="color:var(--dim)">[18]</small></td><td class="">4.4</td><td class="">+2.1 / 年</td><td class=""></td></tr>
 <tr><td class="">2025-12 <small style="color:var(--dim)">[18]</small></td><td class="">8.9</td><td class="">+4.5 / 年</td><td class=""></td></tr>
 <tr><td class="">2026-03 <small style="color:var(--dim)">[18][20]</small></td><td class="">10.3</td><td class="">+1.4</td><td class="">164 市場、約 9,600 顆衛星 [18]</td></tr>
 <tr><td class="">2026-06 <small style="color:var(--dim)">[18]</small></td><td class="">12.0</td><td class="">+1.7</td><td class=""></td></tr>
-<tr><td class="">2026-09 <small style="color:var(--dim)">[18][20]</small></td><td class="">13.6</td><td class="">+1.6</td><td class="">174 市場 [20]</td></tr></table>
+<tr><td class="">2026-09 <small style="color:var(--dim)">[18][20]</small></td><td class="">13.6</td><td class="">+1.6</td><td class="">174 市場 [20]</td></tr></tbody></table>
 
   <div class="grid2">
     <div class="card">
@@ -540,7 +574,7 @@ vs Starlink 級全包 $1.4–1.6M/顆 [23]</div>
   <h2>⑩ 資料衝突、缺口與來源清單</h2>
 
   <h3>A. 同一個指標，不同來源的數字不一致（使用時要選邊並標明）</h3>
-  <table class="tbl"><tr><th>項目</th><th>版本 A</th><th>版本 B</th><th>建議怎麼處理</th></tr><tr><td class="">2025 衛星寬頻營收成長</td><td class="">+16%（SIA 新聞稿正文）</td><td class="">+17%（同稿亮點列）</td><td class="">用「約 +16–17%」，引用同一來源 [1]</td></tr>
+  <table class="tbl"><thead><tr><th>項目</th><th>版本 A</th><th>版本 B</th><th>建議怎麼處理</th></tr></thead><tbody><tr><td class="">2025 衛星寬頻營收成長</td><td class="">+16%（SIA 新聞稿正文）</td><td class="">+17%（同稿亮點列）</td><td class="">用「約 +16–17%」，引用同一來源 [1]</td></tr>
 <tr><td class="">2025 衛星製造營收</td><td class="">$20.4B（新聞稿）</td><td class="">$20.3B（一頁摘要 PDF）</td><td class="">用 $20.4B（讓四段合計=303.0）[1][2][5]</td></tr>
 <tr><td class="">衛星寬頻「用戶」數</td><td class="">SIA：>10M 訂戶（2025）</td><td class="">Novaspace：100M 用戶（2024）</td><td class="">口徑不同（訂閱線 vs 使用者）；不要並列比較 [1][10]</td></tr>
 <tr><td class="">未上網人口</td><td class="">ITU：2.2B（2025）；2024 修正為 2.3B</td><td class="">Novaspace 2025-05：2.6B（2024 舊估）</td><td class="">用 ITU 最新；Novaspace 那份是 ITU 修正前的數字 [15][10]</td></tr>
@@ -548,7 +582,7 @@ vs Starlink 級全包 $1.4–1.6M/顆 [23]</div>
 <tr><td class="">在軌衛星數（Starlink）</td><td class="">公司：>11,100（9/30，含核准除役）</td><td class="">McDowell 11,193（11/13）；KeepTrack 10,838 運作</td><td class="">標計數器與日期；差異 ~3–4% [20]</td></tr>
 <tr><td class="">全球太空經濟總量</td><td class="">SIA $429B（2025，商業衛星口徑）</td><td class="">OECD $550–600B（2025，廣義）</td><td class="">兩個都是真的，但不可互換 [1][14]</td></tr>
 <tr><td class="">衛星服務十年展望</td><td class="">第 32 版：$101B(2024)→$122B(2034)，CAGR 1.9%</td><td class="">第 33 版：約 $100.7B(2025)→$145B(2035)，CAGR 3.7%（上修）</td><td class="">版本不同不可混；用最新版並標版本 [7][8]</td></tr>
-<tr><td class="">衛星數量</td><td class="">SIA：2025 年 4,434 顆商業製造</td><td class="">BryceTech：4,544 個太空船（含非衛星）</td><td class="">母體不同；SIA 排除非衛星載具 [1][17]</td></tr></table>
+<tr><td class="">衛星數量</td><td class="">SIA：2025 年 4,434 顆商業製造</td><td class="">BryceTech：4,544 個太空船（含非衛星）</td><td class="">母體不同；SIA 排除非衛星載具 [1][17]</td></tr></tbody></table>
 
   <h3>B. 還沒拿到／需要付費或自行推估的缺口</h3>
   <ul>
